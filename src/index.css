@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #020617;
+  --foreground-rgb: 2, 6, 23;
+  --primary: #6366f1;
+  --primary-rgb: 99, 102, 241;
+  --primary-light: #818cf8;
+  --secondary: #64748b;
+  --accent: #f43f5e;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 0, 0, 0.05);
+  --muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glow: rgba(99, 102, 241, 0.15);
+}
+
+[data-theme='dark'] {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --foreground-rgb: 248, 250, 252;
+  --primary: #818cf8;
+  --primary-rgb: 129, 140, 248;
+  --primary-light: #a5b4fc;
+  --secondary: #94a3b8;
+  --accent: #fb7185;
+  --card-bg: rgba(15, 23, 42, 0.7);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --muted: #94a3b8;
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glow: rgba(129, 140, 248, 0.15);
+}
+
+@layer base {
+  * {
+    border-color: rgba(var(--foreground-rgb), 0.05);
+  }
+  html {
+    scroll-behavior: auto; /* Lenis handles this */
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Outfit', 'Inter', sans-serif;
+    @apply antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    @apply backdrop-blur-xl;
+  }
+
+  .card-premium {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.875rem; /* rounded-3xl */
+    padding: 2rem; /* p-8 */
+    backdrop-filter: blur(12px); /* backdrop-blur-md */
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-premium:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.1);
+  }
+  [data-theme='dark'] .card-premium:hover {
+    box-shadow: 0 20px 50px -20px rgba(129, 140, 248, 0.2);
+  }
+
+  .btn-premium {
+    @apply relative px-8 py-4 bg-primary text-white font-semibold rounded-2xl transition-all duration-300 overflow-hidden 
+           hover:scale-105 active:scale-95;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+  }
+  .btn-premium:hover {
+    box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-premium::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-transform duration-500;
+  }
+  .btn-premium:hover::after {
+    @apply translate-x-full;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-light to-accent font-extrabold;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-32 md:py-48 relative;
+  }
+
+  .glow-orb {
+    @apply absolute w-[500px] h-[500px] rounded-full blur-[150px] opacity-20 pointer-events-none -z-10 animate-pulse;
+    background: var(--primary);
+  }
+}
+
+/* Custom Scroll Progress */
+.scroll-progress {
+  @apply fixed top-0 left-0 w-full h-[2px] bg-primary/20 z-[1000] origin-left;
+}
+.scroll-progress-bar {
+  @apply h-full bg-primary;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+/* Lenis Smooth Scroll Overrides */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Reveal Animations helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(10px);
+  transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
